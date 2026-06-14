@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FishTrack SL | Weather & Market Alerts for Sierra Leone Fishers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        :root {
+            --deep: #0f2b3d;
+            --accent: #e67e22;
+            --light-bg: #f1f5f9;
+            --card-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.02);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            background: var(--deep);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .logo h1 {
+            font-size: 1.7rem;
+            color: white;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #e2e8f0;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: white;
+            margin: 3px 0;
+        }
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            background: var(--deep);
+            padding: 1rem;
+        }
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0;
+        }
+        .hero {
+            background: linear-gradient(rgba(15,43,61,0.8), rgba(15,43,61,0.9)), url('image1.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: #d35400;
+            transform: scale(1.02);
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1rem;
+            color: var(--deep);
+            border-left: 5px solid var(--accent);
+            padding-left: 1rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        .gallery-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: 0.3s;
+        }
+        .gallery-card:hover {
+            transform: translateY(-6px);
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .gallery-card h4 {
+            padding: 1rem 1rem 0.2rem;
+            font-size: 1.3rem;
+            color: var(--deep);
+        }
+        .gallery-card p {
+            padding: 0 1rem 1rem;
+            color: #475569;
+        }
+        .stats-grid {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            flex: 1;
+            box-shadow: var(--card-shadow);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .two-col {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .card {
+            flex: 1;
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            box-shadow: var(--card-shadow);
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--deep);
+        }
+        .alert-btn, .price-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 50px;
+            font-weight: bold;
+            border: none;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .alert-btn {
+            background: var(--accent);
+            color: white;
+        }
+        .price-btn {
+            background: var(--deep);
+            color: white;
+        }
+        .offline-badge {
+            background: #1e293b;
+            color: #ffb347;
+            padding: 0.8rem;
+            border-radius: 60px;
+            text-align: center;
+            margin: 2rem 0;
+            font-weight: 500;
+        }
+        footer {
+            background: var(--deep);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .hero h2 { font-size: 1.8rem; }
+            .two-col { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .hero { padding: 3rem 0; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="toast" style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1e293b; color:white; padding:8px 20px; border-radius:50px; display:none; z-index:1000;"></div>
+    <header>
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo"><h1>FishTrack <span>SL</span></h1></div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#weather">Weather</a>
+                    <a href="#prices">Prices</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </div>
+            <div class="mobile-nav" id="mobileNav">
+                <a href="#home">Home</a>
+                <a href="#weather">Weather</a>
+                <a href="#prices">Prices</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Storms sink boats. Middlemen cheat. We send you weather & fair prices.</h2>
+            <p>Free SMS alerts for Sierra Leone's fishers. Dial *226# from any phone.</p>
+            <button class="btn-primary" id="heroBtn">Get weather alerts →</button>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number">500k+</div><div>fishers & processors</div></div>
+            <div class="stat-card"><div class="stat-number">60%</div><div>income lost to storms & bad prices</div></div>
+            <div class="stat-card"><div class="stat-number">35%</div><div>fish spoils before market</div></div>
+        </div>
+
+        <!-- Gallery (images from root folder) -->
+        <h2 class="section-title"> Daily struggles at sea & landing sites</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card"><img src="image5.jpg" alt="Fishers pulling empty nets"><h4>Empty nets</h4><p>No weather info means wasted trips.</p></div>
+            <div class="gallery-card"><img src="image3.jpg" alt="Fish spoiling on beach"><h4>Spoiled fish</h4><p>Lack of ice and storage hits income hard.</p></div>
+            <div class="gallery-card"><img src="image4.jpg" alt="Women smoking fish"><h4>Women processors</h4><p>They work hard, but get low prices.</p></div>
+            <div class="gallery-card"><img src="image2.jpg" alt="Crowded landing site"><h4>No price transparency</h4><p>Middlemen control the market.</p></div>
+            <div class="gallery-card"><img src="image1.jpg" alt="Boat in rough weather"><h4>Storm danger</h4><p>Real-time alerts save lives.</p></div>
+        </div>
+
+        <!-- Two column services -->
+        <div class="two-col">
+            <div class="card" id="weather">
+                <h3> Weather & sea alerts</h3>
+                <p>Wind, waves, storms – sent to your phone daily. Choose your fishing zone.</p>
+                <ul style="margin: 1rem 0; list-style: none;">
+                    <li> Freetown Peninsula</li>
+                    <li> Tombo / Goderich</li>
+                    <li> Bonthe / Sherbro</li>
+                </ul>
+                <button class="alert-btn" id="weatherBtn">Subscribe to alerts</button>
+            </div>
+            <div class="card" id="prices">
+                <h3> Today's market prices</h3>
+                <ul style="margin: 1rem 0; list-style: none;">
+                    <li>🐟 Bonga – Le 15,000/kg</li>
+                    <li>🐟 Snapper – Le 35,000/kg</li>
+                    <li>🐟 Barracuda – Le 28,000/kg</li>
+                    <li>🐟 Sardinella – Le 12,000/kg</li>
+                </ul>
+                <button class="price-btn" id="priceBtn">Get prices by SMS</button>
+            </div>
+        </div>
+
+        <!-- Offline USSD -->
+        <div class="offline-badge">
+             No internet? Dial <strong>*226#</strong> on any phone – free weather & fish prices.
+        </div>
+
+        <!-- Impact story -->
+        <div style="background: #eef2ff; border-radius: 1.5rem; padding: 1.5rem; margin: 2rem 0;">
+            <h3 style="color: var(--deep);">✨ Real impact in Tombo</h3>
+            <p>After FishTrack SL sent a storm warning, 22 boats stayed ashore. Zero lives lost. Now 300+ fishers use daily alerts.</p>
+        </div>
+
+        <!-- Newsletter -->
+        <div id="contact" style="background: var(--deep); border-radius: 1.5rem; padding: 2rem; text-align: center; color: white; margin: 2rem 0;">
+            <h3> Get daily fishing alerts</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 1rem;">
+                <input type="email" id="emailInput" placeholder="Your email" style="padding: 10px; border-radius: 50px; border: none; width: 250px;">
+                <input type="tel" id="phoneInput" placeholder="Phone (SMS)" style="padding: 10px; border-radius: 50px; border: none; width: 250px;">
+                <button id="subscribeBtn" style="background: var(--accent); border: none; padding: 10px 24px; border-radius: 50px; font-weight: bold;">Subscribe</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 FishTrack SL — Digital Public Good for Sierra Leone</p>
+        <p>📞 Toll-free: 226 · Partners: Ministry of Fisheries, UNDP</p>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        function showToast(msg) {
+            let toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 3000);
+        }
+        document.getElementById('heroBtn')?.addEventListener('click', () => showToast(" Dial *226# to subscribe for free weather alerts."));
+        document.getElementById('weatherBtn')?.addEventListener('click', () => showToast("You'll receive daily weather SMS."));
+        document.getElementById('priceBtn')?.addEventListener('click', () => showToast("Reply with your location to get market prices."));
+        document.getElementById('subscribeBtn')?.addEventListener('click', () => {
+            let email = document.getElementById('emailInput').value;
+            let phone = document.getElementById('phoneInput').value;
+            if(email || phone) showToast("Subscribed! You'll receive fishing alerts.");
+            else showToast("Please enter email or phone.");
+        });
+
+        let ham = document.getElementById('hamburgerBtn');
+        let mobileNav = document.getElementById('mobileNav');
+        let open = false;
+        ham.addEventListener('click', () => {
+            open = !open;
+            mobileNav.style.display = open ? 'flex' : 'none';
+        });
+        document.querySelectorAll('.mobile-nav a, .nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.style.display = 'none';
+                open = false;
+            });
+        });
+
+        let backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) backBtn.classList.add('show');
+            else backBtn.classList.remove('show');
+        });
+        backBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
